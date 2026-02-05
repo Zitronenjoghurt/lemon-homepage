@@ -1,0 +1,13 @@
+services:
+  web:
+    container_name: lemon-homepage
+    image: lemon-homepage:latest
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:46821:46821"
+    restart: unless-stopped
